@@ -1,0 +1,427 @@
+:root {
+  --primary-color: #4F9EFF;
+  --secondary-color: #2D6FDD;
+  --background-color: #0A1929;
+  --surface-color: #132F4C;
+  --text-color: #E7EBF0;
+  --hover-color: #006BC2;
+  --winner-color: #1DB954;
+  --board-bg: #132F4C;
+  --card-bg: #1E4976;
+  --shadow-color: rgba(0, 89, 255, 0.2);
+  --border-color: #234E7C;
+}
+
+body {
+  background-color: var(--background-color);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color);
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  width: 100%;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--surface-color);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.game::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(79, 158, 255, 0.05), rgba(45, 111, 221, 0.05));
+  pointer-events: none;
+}
+
+.game-content {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.score-board {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  min-width: 250px;
+  text-align: center;
+}
+
+.score-board h2 {
+  color: var(--text-color);
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.scores {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.score-card {
+  background: var(--surface-color);
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.score-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(79, 158, 255, 0.1), rgba(45, 111, 221, 0.1));
+  pointer-events: none;
+}
+
+.score-card.active {
+  border-color: var(--primary-color);
+  transform: translateX(10px);
+  box-shadow: 0 0 20px rgba(79, 158, 255, 0.2);
+}
+
+.player-symbol {
+  font-size: 2rem;
+  font-weight: bold;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.player-symbol::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(79, 158, 255, 0.1), rgba(45, 111, 221, 0.1));
+  pointer-events: none;
+}
+
+.player-symbol.x {
+  color: var(--primary-color);
+  background: rgba(79, 158, 255, 0.15);
+  text-shadow: 0 0 10px rgba(79, 158, 255, 0.5);
+}
+
+.player-symbol.o {
+  color: var(--secondary-color);
+  background: rgba(45, 111, 221, 0.15);
+  text-shadow: 0 0 10px rgba(45, 111, 221, 0.5);
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-color);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.game-main {
+  flex: 1;
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.reset-scores-button {
+  background: var(--secondary-color);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.reset-scores-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(79, 158, 255, 0.1), rgba(45, 111, 221, 0.1));
+  pointer-events: none;
+}
+
+.reset-scores-button:hover {
+  background: var(--hover-color);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 107, 194, 0.3);
+}
+
+h1 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.game-board {
+  margin-bottom: 2rem;
+  perspective: 1000px;
+}
+
+.board {
+  display: inline-block;
+  background: var(--board-bg);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px var(--shadow-color);
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.board:hover {
+  transform: rotateX(5deg) rotateY(5deg);
+}
+
+.board-row {
+  display: flex;
+  gap: 10px;
+}
+
+.board-row:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+.square {
+  width: 90px;
+  height: 90px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: var(--surface-color);
+  color: var(--text-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.square::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(79, 158, 255, 0.05), rgba(45, 111, 221, 0.05));
+  opacity: 0.5;
+  border-radius: inherit;
+  transition: opacity 0.3s ease;
+}
+
+.square:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border-color: var(--primary-color);
+}
+
+.square:hover::before {
+  opacity: 1;
+}
+
+.square.x {
+  color: var(--primary-color);
+  text-shadow: 0 0 10px rgba(79, 158, 255, 0.5);
+}
+
+.square.o {
+  color: var(--secondary-color);
+  text-shadow: 0 0 10px rgba(45, 111, 221, 0.5);
+}
+
+.square.winner {
+  background: var(--winner-color);
+  color: white;
+  text-shadow: 0 0 10px rgba(29, 185, 84, 0.5);
+  border-color: var(--winner-color);
+  animation: pulse 1.5s infinite;
+}
+
+.game-info {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+  padding: 1rem 2rem;
+  background: var(--background-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.reset-button {
+  width: auto;
+  padding: 1rem 2rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 1.5rem;
+}
+
+.reset-button:hover {
+  background: var(--hover-color);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .game-content {
+    flex-direction: column-reverse;
+    gap: 2rem;
+  }
+
+  .score-board {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .scores {
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .score-card {
+    flex: 1;
+    max-width: 200px;
+  }
+
+  .score-card.active {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 480px) {
+  .game {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .square {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+
+  .status {
+    font-size: 1.2rem;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .scores {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .score-card {
+    padding: 1rem;
+  }
+
+  .player-symbol {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .score-value {
+    font-size: 1.5rem;
+  }
+}
